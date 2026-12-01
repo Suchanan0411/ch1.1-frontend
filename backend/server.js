@@ -1,6 +1,7 @@
 const express = require('express')
 const { appendFile, mkdir } = require('node:fs/promises')
 const path = require('node:path')
+const { getStudent } = require('./Service')
 
 const app = express()
 const port = Number(process.env.PORT ?? 3000)
@@ -9,6 +10,10 @@ const accessLog = path.join(logsDir, 'access.log')
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' })
+})
+
+app.get('/api/student', (_req, res) => {
+  res.json(getStudent())
 })
 
 app.get('/api/demo', async (_req, res, next) => {

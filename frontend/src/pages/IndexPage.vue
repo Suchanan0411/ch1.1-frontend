@@ -35,6 +35,33 @@
       </q-card-section>
     </q-card>
 
+    <q-card class="q-mb-md">
+      <q-card-section>
+        <div class="text-h6">ข้อมูลผู้จัดทำ (จาก Service.js ใน backend)</div>
+        <q-list v-if="student" bordered separator class="q-mt-sm">
+          <q-item>
+            <q-item-section>
+              <q-item-label caption>ชื่อ</q-item-label>
+              <q-item-label>{{ student.firstName }}</q-item-label>
+            </q-item-section>
+          </q-item>
+          <q-item>
+            <q-item-section>
+              <q-item-label caption>นามสกุล</q-item-label>
+              <q-item-label>{{ student.lastName }}</q-item-label>
+            </q-item-section>
+          </q-item>
+          <q-item>
+            <q-item-section>
+              <q-item-label caption>รหัสนักศึกษา</q-item-label>
+              <q-item-label>{{ student.studentId }}</q-item-label>
+            </q-item-section>
+          </q-item>
+        </q-list>
+        <div v-else-if="!loading" class="text-grey q-mt-sm">ยังไม่มีข้อมูล</div>
+      </q-card-section>
+    </q-card>
+
     <q-card>
   <q-card-section>
     <div class="text-h6">ข้อมูลจาก Express API</div>
@@ -157,6 +184,7 @@ const dockerCommands = [
 ]
 
 const apiData = ref(null)
+const student = ref(null)
 const loading = ref(false)
 const apiError = ref('')
 
@@ -165,8 +193,12 @@ async function fetchData() {
   apiError.value = ''
 
   try {
-    const { data } = await axios.get('/api/demo', { timeout: 5000 })
-    apiData.value = data
+    const [demo, studentRes] = await Promise.all([
+      axios.get('/api/demo', { timeout: 5000 }),
+      axios.get('/api/student', { timeout: 5000 }),
+    ])
+    apiData.value = demo.data
+    student.value = studentRes.data
   } catch {
     apiError.value = 'โหลดข้อมูลจาก Express API ไม่สำเร็จ ลองกดโหลดข้อมูลใหม่'
   } finally {
