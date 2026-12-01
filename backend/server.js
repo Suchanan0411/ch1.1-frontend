@@ -19,14 +19,15 @@ app.get('/api/student', (_req, res) => {
 app.get('/api/demo', async (_req, res, next) => {
   try {
     await appendFile(accessLog, `${new Date().toISOString()} GET /api/demo\n`)
+    const { firstName, lastName, studentId } = getStudent()
     res.json({
       git: {
         title: 'Advanced Git Workflow',
-        detail: 'ใช้ feature branch และตรวจการเปลี่ยนแปลงผ่าน Pull Request',
+        detail: `ใช้ feature branch และตรวจการเปลี่ยนแปลงผ่าน Pull Request — ${firstName} ${lastName}`,
       },
       docker: {
         title: 'Advanced Docker',
-        detail: 'ใช้ healthcheck, network และ volume เพื่อรันหลายบริการด้วย Compose',
+        detail: `ใช้ healthcheck, network และ volume เพื่อรันหลายบริการด้วย Compose — รหัสนักศึกษา ${studentId}`,
       },
     })
   } catch (error) {
